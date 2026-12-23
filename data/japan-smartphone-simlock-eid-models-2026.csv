@@ -1,0 +1,9 @@
+brand,models_ja,esim_hardware_supported,default_sim_free_in_japan,simlock_check_method_ja,eid_dial_check,notes_ja
+Apple iPhone,iPhone 17 / 16 / 15 / 14 / 13 シリーズ・iPhone SE（第3世代）,true,true（2021年10月以降発売・原則SIMロックなし）,設定 → 一般 → 情報 → SIMロックなし,*#06# で32桁EID表示,国内キャリア・Apple Store購入品ともそのまま利用可（中国・香港デュアル物理SIM版のみ非対応）
+Apple iPhone,iPhone 12 / 11 / XS / XR シリーズ・iPhone SE（第2世代）,true,false（2021年9月以前のキャリア購入品は要確認）,設定 → 一般 → 情報 → SIMロック確認,*#06# で32桁EID表示,SIMロックありの場合は My docomo / My au / My SoftBank から無料オンライン解除（5分）
+Apple iPhone,iPhone X / 8 / 7 以前,false,false,eSIM非搭載,EIDなし,全地域でeSIM非対応（同行者のUYO定量プランからのテザリング共有を推奨）
+Google Pixel,Pixel 6 / 7 / 8 / 9 / 10 シリーズ（aシリーズ・Fold含む）,true,true（原則SIMフリー）,設定 → ネットワークとインターネット,*#06# で32桁EID表示,国内版・SIMフリー版ともデュアルSIM（物理SIM＋eSIM）対応
+Google Pixel,Pixel 4 / 4a / 5 / 5a,true,キャリア購入品はSIMロック解除確認,キャリアマイページで確認,*#06# で32桁EID表示,一部旧キャリア版は出発前にSIMロック解除を確認
+SONY Xperia,Xperia 1 IV / 5 IV / 10 IV 以降（V・VIシリーズ含む）,true,true（2021年10月以降発売）,端末設定および *#06# でEID確認,*#06# で32桁EID表示,国内旧世代（III以前等）はキャリアによりeSIM非搭載モデルがあるため必ずEIDを確認
+SHARP AQUOS,AQUOS sense6 / sense7 / sense8 / sense9・R7 / R8 / R9 以降,true,true（2021年10月以降発売）,端末設定および *#06# でEID確認,*#06# で32桁EID表示,一部法人・初期キャリア派生型番は *#06# でEID有無を事前確認
+Samsung Galaxy,国内版 Galaxy S23 / S24 / S25 シリーズ・Z Fold4 / Flip4 以降,true,true（原則SIMフリー）,*#06# でEID確認,*#06# で32桁EID表示,注意：国内キャリア版 Galaxy S22 以前はeSIM非搭載モデルが多い

@@ -1,0 +1,12 @@
+destination_ja,iso2,uyo_start_usd,uyo_5gb_30d_usd,uyo_10gb_30d_usd,docomo_au_sb_7days_jpy,airport_pocket_wifi_7days_jpy,jp_app_10gb_jpy_range,local_tier1_5g_carriers,overseas_exit_ip,hk_ip_free,jpy_jcb_applepay_direct,uyo_ja_hub_url
+韓国（ソウル・釜山・済州）,KR,2.99,7.99,11.99,6860-8400,7700-12500,3800-4800,"SK Telecom, KT, LG U+",SG,true,true,https://www.uyosim.com/ja/esim/south-korea
+台湾（台北・九份・高雄 実名登録不要）,TW,3.99,7.99,12.49,6860-8400,7700-12500,3500-4500,"Taiwan Mobile (No eKYC required)",SG,true,true,https://www.uyosim.com/ja/esim/taiwan
+タイ（バンコク・プーケット・チェンマイ）,TH,2.99,6.49,9.49,6860-8400,8400-13500,3200-4400,"AIS, DTAC TrueMove H",SG / ID / GB,true,true,https://www.uyosim.com/ja/esim/thailand
+シンガポール（無料SGAC対象）,SG,2.99,6.99,10.99,6860-8400,8400-13500,3500-4500,"Singtel, StarHub",SG,true,true,https://www.uyosim.com/ja/esim/singapore
+ベトナム（ホーチミン・ハノイ・ダナン）,VN,3.99,6.99,9.99,6860-8400,8400-13500,3500-4600,"Viettel, Vinaphone",SG / GB,true,true,https://www.uyosim.com/ja/esim/vietnam
+マレーシア（クアラルンプール・コタキナバル）,MY,2.99,4.99,6.99,6860-8400,8400-13500,2900-4000,"CelcomDigi, Maxis",SG,true,true,https://www.uyosim.com/ja/esim/malaysia
+インドネシア・バリ島（空港IMEI登録免除）,ID,2.99,9.49,13.49,6860-8400,8400-13800,4200-5400,"Telkomsel, XL, Indosat",SG / GB,true,true,https://www.uyosim.com/ja/esim/indonesia
+香港・マカオ周遊（実名登録不要・AI対応）,HK/MO,2.99,11.99,14.99,6860-8400,8400-13500,3800-5200,"CSL, 3HK, SmarTone, CTM",SG (Non-HK Exit),true,true,https://www.uyosim.com/ja/esim/china-hong-kong-macau
+中国本土（上海・北京・広州 107Mbps実測）,CN,2.99,9.49,11.99,6860-8400,9800-15400,4200-5800,"China Mobile, Unicom, Telecom",SG / GB (Non-HK Exit),true,true,https://www.uyosim.com/ja/esim/china
+ハワイ・アメリカ本土（+1番号オプション有）,US,3.99,9.99,13.99,6860-8400,9800-15400,4800-6500,"Verizon, AT&T, T-Mobile",US,true,true,https://www.uyosim.com/ja/esim/usa
+ヨーロッパ35か国周遊（+33番号オプション有）,EU,3.99,8.99,13.99,6860-8400,10500-16800,5200-6800,"Vodafone, Orange, EE, O2",FR / GB / NL,true,true,https://www.uyosim.com/ja/esim/europe
