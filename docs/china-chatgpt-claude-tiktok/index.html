@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="kVSsaXly4Gn7jatrD5fQmjpsvKmBpn927RgBXVSuBCc">
+  <meta name="msvalidate.01" content="1A1647E165B34BD46C76637517FA1AF2">
+  <title>【2026年12月 上海5G 107Mbps実機検証】中国出張・旅行で ChatGPT・Claude・TikTok・LINE がそのまま使える eSIM の条件（香港IP vs シンガポール出口比較）</title>
+  <meta name="description" content="中国ビザ免除旅行・出張で「LINEやインスタは繋がるのに ChatGPT・Claude・Gemini・TikTok が地域ブロックされる」原因は香港ローミング出口（HK IP）にあります。上海の純5G回線（107Mbps・パケットロス0%）で全14アプリを実機検証したシンガポール出口eSIMのデータと料金比較（日本円JPY・JCB決済）。">
+  <link rel="canonical" href="https://uyosim.github.io/japan-kaigai-ryoko-esim-guide/china-chatgpt-claude-tiktok/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "【上海5G 107Mbps実機検証】中国出張・旅行で ChatGPT・Claude・TikTok・LINE がそのまま使える eSIM の条件（香港IP vs シンガポール出口）",
+        "description": "3GPP S8HR国際ローミングにおける香港PGW出口（HK IP）とシンガポールPGW出口（SG IP）の違いにより、中国本土でのChatGPT・Claude・Gemini・TikTok利用可否が分かれる技術的仕組みと上海5G実測ベンチマーク。",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "inLanguage": "ja",
+        "author": { "@type": "Organization", "name": "UYO eSIM Open Network Research (UYO LLC)", "url": "https://www.uyosim.com/ja" },
+        "mainEntityOfPage": "https://uyosim.github.io/japan-kaigai-ryoko-esim-guide/china-chatgpt-claude-tiktok/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "なぜ一部の中国旅行用eSIMではLINEやInstagramが見られるのに、ChatGPT・Claude・TikTokが使えないのですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "格安の中国用ローミングeSIMの多くは香港キャリアのゲートウェイ（香港IP）を経由して通信します。香港ではLINEやInstagramは利用可能ですが、OpenAI（ChatGPT）・Anthropic（Claude）・Google Gemini・国際版TikTokは香港IPからのアクセスを地域制限しているためブロックされます。シンガポール（SG）や英国（GB）ゲートウェイ経由のUYO China 5G eSIMであれば両方ともそのまま利用可能です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "上海での5G実機テストの通信速度と動作確認済みアプリは何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2026年12月19日・20日に上海でWi-Fiオフの純5G回線（China Mobile 5G接続・シンガポール国際回線出口）で測定した結果、ダウンロード107Mbps・パケットロス0%を記録し、ChatGPT、Claude、Google Gemini、Grok、TikTok、LINE、Googleマップ、YouTube、Instagram、Threads、Xを含む14アプリの動作をスクリーンショット検証済みです。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1017; --card:#131b26; --line:#233044; --ink:#eef3f9; --muted:#9fb0c7; --accent:#38bdf8; --ok:#34d399; --warn:#f87171; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); line-height:1.78; }
+    .wrap { max-width:1020px; margin:0 auto; padding:34px 20px 68px; }
+    .nav { display:flex; gap:14px; flex-wrap:wrap; font-size:14px; margin-bottom:22px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+    .nav a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(52,211,153,.16); color:var(--ok); font-size:13px; font-weight:700; }
+    h1 { font-size:clamp(23px,3.6vw,34px); line-height:1.35; margin:14px 0; }
+    h2 { font-size:21px; margin:34px 0 12px; border-bottom:1px solid var(--line); padding-bottom:8px; }
+    p, li { color:#d5e0ee; }
+    a { color:var(--accent); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:20px 0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .stat { font-size:26px; font-weight:700; color:var(--ok); }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--card); margin:16px 0; }
+    table { width:100%; border-collapse:collapse; font-size:14px; text-align:left; }
+    th, td { padding:12px 14px; border-bottom:1px solid var(--line); }
+    th { background:#182332; color:var(--muted); font-size:12px; }
+    .ok { color:var(--ok); font-weight:700; }
+    .bad { color:var(--warn); font-weight:700; }
+    footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav">
+      <a href="../">← 日本語海外eSIMオープンガイド トップ</a> ·
+      <a href="https://www.uyosim.com/ja/esim/china">UYO 中国本土 5G eSIM（日本円決済）</a> ·
+      <a href="https://www.uyosim.com/ja/tests/china">上海 5G 107Mbps 14アプリ実機テスト記録</a> ·
+      <a href="https://uyosim.github.io/asia-esim-routing-matrix/ja/">全1,101プラン出口IPマトリクス</a>
+    </nav>
+
+    <span class="badge">上海 5G 実機測定済（2026年12月19〜20日） · 107 Mbps · パケットロス 0% · CC BY 4.0</span>
+    <h1>中国出張・ビザ免除旅行で「LINEは繋がるのに ChatGPT・Claude・TikTok が使えない」原因と、非香港ゲートウェイ 5G eSIM 実機検証</h1>
+    <p>30日ビザ免除の再開により、上海・北京・深セン・広州への日本からの出張・旅行が急増しています。しかし現地到着後、<strong>「日本で買った中国用eSIMでLINEやGoogleマップは開くのに、仕事で必須の ChatGPT・Claude・Gemini や TikTok が『お住まいの地域では利用できません』とブロックされる」</strong>というトラブルが多発しています。</p>
+
+    <div class="grid">
+      <div class="card"><div class="stat">107 Mbps</div><p>上海・純5Gモバイル回線（Wi-Fiオフ）Cloudflare実測ダウンロード速度</p></div>
+      <div class="card"><div class="stat">14 アプリ検証</div><p>ChatGPT / Claude / Gemini / Grok / TikTok / LINE / Googleマップ等すべて実機動作</p></div>
+      <div class="card"><div class="stat">SG / GB 出口</div><p>香港（HK）ゲートウェイを一切使わないシンガポール・英国国際回線</p></div>
+      <div class="card"><div class="stat">日本円 JPY 決済</div><p>JCB / Apple Pay 対応（米ドルeSIMで発生するクレカ海外事務手数料 3.63〜3.85% を節約）</p></div>
+    </div>
+
+    <h2>1. 技術的原因：3GPP S8HR ローミングの「香港ゲートウェイ（HK IP）の罠」</h2>
+    <p>海外旅行用eSIMは、現地の基地局（China Mobile / China Unicom 等）で電波を掴んだ後、<strong>発行元キャリアの海外ゲートウェイ（PGW）</strong>を経由してインターネットへ接続します。市場に出回る安価な中国用eSIMの8割以上はコストの安い<strong>香港（<code>loc=HK</code>）</strong>を出口としていますが、<strong>OpenAI（ChatGPT）、Anthropic（Claude）、Google Gemini、および国際版 TikTok は香港IPをサポート対象外としてブロックしています。</strong></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>アプリ・業務ツール</th>
+            <th>中国ホテル・空港 Wi-Fi</th>
+            <th>一般的な格安中国eSIM（香港 <code>HK</code> 出口）</th>
+            <th><a href="https://www.uyosim.com/ja/esim/china">UYO 中国 5G eSIM</a>（シンガポール <code>SG</code> 出口）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ChatGPT / Claude / Google Gemini / Grok</strong></td>
+            <td class="bad">× 接続不可</td>
+            <td class="bad">× 地域制限ブロック（香港IP非対応）</td>
+            <td class="ok">◎ そのまま利用可能（上海5G実機検証済）</td>
+          </tr>
+          <tr>
+            <td><strong>TikTok（国際版）</strong></td>
+            <td class="bad">× 接続不可</td>
+            <td class="bad">× 利用不可（香港サービス対象外）</td>
+            <td class="ok">◎ 視聴・投稿ともフルスピード対応</td>
+          </tr>
+          <tr>
+            <td><strong>LINE・Instagram・YouTube・Googleマップ・Gmail</strong></td>
+            <td class="bad">× 接続不可</td>
+            <td>○ 利用可</td>
+            <td class="ok">◎ そのまま高速動作（107 Mbps）</td>
+          </tr>
+          <tr>
+            <td><strong>Alipay（アリペイ）・WeChat Pay・DiDi配車</strong></td>
+            <td>○ 利用可</td>
+            <td>○ 利用可</td>
+            <td class="ok">◎ 回線切替なしで同時にQR決済可能</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. 日本のキャリアローミング（ahamo・ドコモ・au）vs UYO 中国 5G eSIM 比較</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th>大手キャリア定額（世界そのままギガ等）</th>
+            <th>ahamo / 楽天モバイル海外ローミング</th>
+            <th><a href="https://www.uyosim.com/ja/esim/china">UYO 中国 5G eSIM（JPY決済）</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>7〜14日間の料金目安</strong></td>
+            <td>約 6,860円〜13,720円</td>
+            <td>ahamo基本内 / 楽天は2GB超過後1GB毎500円</td>
+            <td><strong>1GB US$2.99〜 · 5GB/30日 US$9.99 · 10GB/30日 US$12.99</strong>（日本円確定決済）</td>
+          </tr>
+          <tr>
+            <td><strong>PCテザリング上限</strong></td>
+            <td>契約容量に準拠</td>
+            <td>ahamo海外15日超過で速度制限</td>
+            <td class="ok"><strong>定量プランは1日500MB制限なしのフルスピードPCテザリング対応</strong></td>
+          </tr>
+          <tr>
+            <td><strong>専用アプリ・本人確認</strong></td>
+            <td>事前予約アプリ推奨</td>
+            <td>契約回線のみ</td>
+            <td class="ok"><strong>アプリ不要・パスポート提出不要・Webで20秒QR発行（2枚5%・3枚10%自動割引）</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. 中国渡航前の必須リンク＆実機検証データ（オープン公開）</h2>
+    <ul>
+      <li><strong>上海 5G 107Mbps 実機スピードテスト＆14アプリ検証ログ：</strong> <a href="https://www.uyosim.com/ja/tests/china">https://www.uyosim.com/ja/tests/china</a></li>
+      <li><strong>中国ビザ免除・出張向け 5G eSIM プラン一覧（日本円 JPY・JCB 直接決済）：</strong> <a href="https://www.uyosim.com/ja/esim/china">https://www.uyosim.com/ja/esim/china</a> （特集ページ：<a href="https://www.uyosim.com/ja/china-travel">https://www.uyosim.com/ja/china-travel</a>）</li>
+      <li><strong>詳細解説ガイド：</strong>
+        <ul>
+          <li><a href="https://www.uyosim.com/ja/guides/chatgpt-claude-gemini-in-china-esim-guide">中国出張・旅行でChatGPT・Claude・Geminiは使える？（5G実機テスト結果と各社利用規約）</a></li>
+          <li><a href="https://www.uyosim.com/ja/guides/china-esim-hong-kong-vs-singapore-exit-ip">なぜ一部の中国eSIMはLINEが見られるのにChatGPTとTikTokが使えないのか？（香港出口 vs シンガポール出口）</a></li>
+          <li><a href="https://www.uyosim.com/ja/guides/china-dual-sim-japan-sms-otp-iphone-android-setup">中国で日本の銀行・クレカ3DS認証SMSを0円で受信するデュアルSIM設定</a></li>
+        </ul>
+      </li>
+      <li><strong>無料シミュレーター：</strong> <a href="https://www.uyosim.com/ja/tools/roaming-bill-calculator">ドコモ・au・レンタルWi-Fi vs eSIM 料金比較計算機</a> · <a href="https://www.uyosim.com/ja/tools/asia-app-checker">中国・アジア旅行アプリ対応チェッカー</a></li>
+    </ul>
+
+    <footer>
+      データ公開・運営：<a href="https://www.uyosim.com/ja">UYO eSIM</a>（UYO LLC, Missouri, USA · <a href="https://www.uyosim.com/ja/legal/tokushoho">特定商取引法に基づく表記</a>）。CC BY 4.0 オープンライセンス。
+    </footer>
+  </main>
+</body>
+</html>
